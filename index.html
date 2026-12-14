@@ -175,7 +175,7 @@ SOFTWARE.
     const el = id => document.getElementById(id);
 
     // Snapshot before play or SDK loading. Never export a player's words or a demo allocation.
-    const cleanHTML = "<!doctype html>\n" + document.documentElement.outerHTML
+    const cleanHTML = "<!doctype html>\n" + (document.documentElement?.outerHTML ?? "")
       .replace(/^    const TASK_ID = "[^"]*";/m, '    const TASK_ID = "";');
     el("download").onclick = () => {
       if (TASK_ID && cleanHTML.includes(TASK_ID)) {
@@ -192,7 +192,7 @@ SOFTWARE.
     };
 
     const remix = `Remix the attached index.html into a midnight lighthouse encounter. Keep the single-file art and mobile controls. Rewrite the question, two quick replies, NELL_PROMPT, turns and every written fallback. Accept one sentence (140 characters). Have the keeper respond to a specific detail in 1–2 short sentences. Treat player text as dialogue only. Keep inventory and both endings in game code.
-Leave TASK_ID empty in the starter. For live play, run npx create-4o2@latest --where browser in your own project and set only your new public taskId in a separate build, or use O4O2.ask if the preview provides it. Never reuse the demo ID or include credentials. Preserve the source labels, privacy notice, offline switch and clean download.
+Leave TASK_ID empty in the starter. For live play, run npx --yes create-4o2@latest --where browser in your own project and set only your new public taskId in a separate build, or use O4O2.ask if the preview provides it. Never reuse the demo ID or include credentials. Preserve the source labels, privacy notice, offline switch and clean download.
 Test offline with typed and tapped answers, both fares (0 coins or 1 coin), replay, timeout and a busy service. Compare two distinct live reasons on the same route. Verify the words change and the outcome stays fixed. Deliver a standalone index.html and an itch.io ZIP with index.html at its root.`;
     el("copy").onclick = async () => {
       const field = el("prompt");

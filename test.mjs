@@ -343,7 +343,7 @@ test("remix prompt copies without the demo ID and stays selectable in a restrict
   await game.click("copy");
   assert.equal(writes.length, 1);
   for (const item of ["index.html", "turns", "game code", "TASK_ID empty", "0 coins", "1 coin",
-    "npx create-4o2@latest", "O4O2.ask", "offline", "itch.io ZIP"]) assert.ok(writes[0].includes(item), item);
+    "npx --yes create-4o2@latest", "O4O2.ask", "offline", "itch.io ZIP"]) assert.ok(writes[0].includes(item), item);
   assert.ok(!writes[0].includes(fixture) && game.nodes.prompt.hidden);
   const denied = mount({ url: embed, clipboard: { writeText() { throw new Error("denied"); } } });
   await denied.click("copy");
