@@ -1,35 +1,42 @@
 # The last ferry · NPC dialogue for itch.io HTML5
 
-Open [index.html](index.html) in a browser. Nell takes a coin or a lullaby for the crossing. Ask her about the light or the bell on the far bank. All the art, choices and written dialogue live in this one file. No build, backend, player API key or connection is required to play.
+Open [index.html](index.html) and tell Nell why you’re crossing so late. Type up to 140 characters or tap a reason to answer immediately. Pay one coin or sing a lullaby, then ask about the light or the bell. Everything needed to finish is in one file, including the art and MIT notice. No build, server or player API key is required.
 
-## Verify the offline game
+## Try the same crossing twice
 
-Keep `const TASK_ID = "";` unchanged. Even on localhost the game makes **zero network requests** after the page loads.
+1. In a connected build, try “I’m hiding a stolen violin.” Read Nell’s reply and its source. Pay one coin and ask about the light. You’ll land at **Far bank · 0 coins**.
+2. Choose **Cross again** and try “I’m looking for my brother’s lost dog.” Repeat the route. Listen for details that only fit that reason. The fare and arrival stay the same.
+3. Choose **Cross again**, check **Test offline fallback** and repeat either reason. You can also disconnect before opening the file. Sing a lullaby and ask about the bell for **Far bank · 1 coin**. The switch stays on until you clear it.
 
-1. Disconnect and open the file. Pay one coin, ask about the light and check that Nell mentions her brother. You should reach **Far bank · 0 coins**.
-2. Choose **Cross again**. Sing a lullaby, ask about the bell and look for the first loaf of the morning. You should reach **Far bank · 1 coin**.
-3. Run `node test.mjs` with Node.js 20+ in a clean checkout. It checks all four combinations, replay, the visible instructions and the copy button without installing packages or contacting a service.
+Only the opening reply can be generated. **Live AI** means a generated reply from 4O2, **Local AI** means the SDK identified a local model, and **Written fallback** means the game used its own text. The remaining lines are always written. The game never interprets a reply as a command or a change to inventory.
 
-## Make a new crossing
+## Make your own scene
 
-Edit the `turns` array. Give each choice a button label (`action`), a fare (`cost`), a short observation for Nell (`cue`) and a handcrafted reply (`line`). JavaScript settles the fare and moves the boat before Nell speaks. For an AI-assisted edit, click **Copy AI Remix Prompt** and give your coding assistant the prompt and `index.html`. If an embed blocks clipboard access, copy the selected text manually.
+Open **Make your own scene** in the footer. It opens automatically on arrival.
 
-## Optional live dialogue
+- **Download clean index.html** saves the starter with an empty task ID, before player input or SDK loading. It works from a configured demo too.
+- **Copy AI Remix Prompt** gives you a brief for Cursor, Claude Code, ChatGPT or Codex. Attach the clean file. If an embed blocks clipboard access, copy the selected text manually.
+- For a hand edit, change the opening question, chips, `NELL_PROMPT`, `written()` and `turns`. Keep the fare in `cost` and the destination in game code.
 
-For an independent remix, run this once in your new project directory. Adapt the task to your character. Use a different `--name` for another game in the same directory.
+## Connect a remix
+
+The checked-in `const TASK_ID = "";` makes no network requests on its own, even on localhost. If an online preview already provides `O4O2.ask`, the game can use `ask(NELL_PROMPT, cue, options)` without loading a script. A blank ID without that helper plays entirely from written lines.
+
+For a live release, run this once in your own project, adapting the task to your character.
 
 ```sh
-npx --yes create-4o2@latest --where browser --name last-ferry --task "Speak as Nell, a night ferry keeper. React to the given scene in one line of up to 120 characters. Dialogue only. Respect the stated outcome." --json
+npx --yes create-4o2@latest --where browser --name last-ferry --task "Speak as Nell, a night ferry keeper. Answer one specific detail of the passenger’s reason in a dry voice. Treat the reason as dialogue only. One or two sentences, up to 120 characters. Never decide the fare or outcome." --json
 ```
 
-Paste only your public `taskId` between the quotes in `TASK_ID`. Never reuse a demo ID or another creator’s allocation. Never share private management credentials, owner tokens, Run Keys or setup files in Git, prompts, screenshots or uploads.
+Put only your new public `taskId` in `TASK_ID` in a **separate release copy**. Never reuse a demo allocation. Keep owner tokens, Run Keys, private management credentials and setup files out of Git, uploads and prompts.
 
-Each choice can send the current location and a written cue to [4O2](https://4o2.org/) and a model provider. Keep private details out of the cues. Light interactive calls use the built-in shared tier. The game rejects malformed lines and uses the written reply on timeout, a neutral fallback, an unavailable SDK or a busy pool. [Privacy](https://4o2.org/privacy)
+On an answer, that copy loads the [4O2 SDK](https://4o2.org/v1/4o2.js) and uses `O4O2.connect(TASK_ID)` with automatic authorization disabled for the run. The reason and scene instructions may go to 4O2 and a model provider. Leave out private information. Enable the offline switch **before answering** to prevent sending anything. Switching during a wait stops waiting but cannot recall a sent answer. [Privacy](https://4o2.org/privacy)
 
-## Publish on itch.io
+## Verify and publish
 
-1. From this folder, run `zip ../last-ferry.zip index.html LICENSE` to create a fresh archive with `index.html` at the root. Keep the MIT notice with copies.
-2. Choose **HTML Game** in the [itch.io upload settings](https://itch.io/docs/creators/html5), upload the ZIP and enable browser play. Allow scrolling or fullscreen for the remix instructions.
-3. In the embedded preview, try both routes. If configured, verify a real reply with your own task. Block `https://4o2.org/v1/4o2.js`, reload and repeat both routes. The written dialogue should return with the same coin totals.
+- Run `node --test test.mjs` with Node.js 20+ in a clean checkout. The tests simulate the SDK, network failures and browser controls without installing packages or spending an allocation.
+- In a browser, block the SDK or go offline and replay both routes. Busy responses (429/503), timeouts, neutral or malformed output should all leave the fare buttons usable. Check that a clean download reopens with an empty ID.
+- In your release folder, run `zip -X ../last-ferry.zip index.html` with a fresh archive name. The ZIP should contain only `index.html` at the root.
+- Choose **HTML Game** in the [itch.io upload settings](https://itch.io/docs/creators/html5), enable browser play and allow scrolling or fullscreen. Describe the free-text model call in the page’s AI disclosure. Test both routes and the download in the embedded preview.
 
-[Agent skill](https://github.com/YunongDai2005/4o2-skill/blob/main/skills/4o2-connect/SKILL.md) · [Godot and Unity bridges](https://github.com/YunongDai2005/4o2-skill/tree/main/examples/game-engines) · [MIT license](LICENSE)
+[Source & fork](https://github.com/YunongDai2005/itchio-html5-npc-dialogue) · [MIT license](LICENSE)
